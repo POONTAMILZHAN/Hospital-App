@@ -1,277 +1,374 @@
-# 🏥 MediCare — Hospital Doctor Appointment Booking
+<div align="center">
 
-A modern, full-stack doctor appointment booking web application with role-based access control, real-time notifications, reviews, prescriptions and analytics.
+<img src="https://raw.githubusercontent.com/POONTAMILZHAN/Hospital-App/main/frontend/public/favicon.svg" width="80" height="80" alt="MediCare Logo"/>
 
-Built as an **advanced** version of the technical assessment brief, with production-grade features and a polished UI.
+# 🏥 MediCare — Hospital Appointment Booking
+
+### A modern, full-stack doctor appointment booking platform with role-based dashboards, real-time notifications, digital prescriptions and analytics.
+
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.109-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![TailwindCSS](https://img.shields.io/badge/Tailwind-3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![SQLite](https://img.shields.io/badge/SQLite-3-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://sqlite.org)
+[![JWT](https://img.shields.io/badge/JWT-Auth-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)](https://jwt.io)
+
+[![Tests](https://img.shields.io/badge/Tests-26%20Passing-22c55e?style=for-the-badge&logo=pytest&logoColor=white)](#testing)
+[![License](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](LICENSE)
+
+---
+
+### 🌐 [Live Demo](https://hospital-app-six-gamma.vercel.app) &nbsp;|&nbsp; 📖 [API Docs](https://medicare-api.onrender.com/docs) &nbsp;|&nbsp; 🎯 [Demo Video](#demo-flow)
+
+> **Live URL:** https://hospital-app-six-gamma.vercel.app  
+> **API Base:** https://medicare-api.onrender.com
+
+</div>
+
+---
+
+## 📸 Screenshots
+
+<div align="center">
+
+| Landing Page | Patient Dashboard | Doctor Search |
+|:---:|:---:|:---:|
+| Modern hero with animated gradients | Stats + upcoming appointments | Filter by specialty, fee, rating |
+
+| Book Appointment | Admin Analytics | Doctor Profile |
+|:---:|:---:|:---:|
+| Calendar slot picker | Recharts trend & pie charts | Availability grid + reviews |
+
+</div>
 
 ---
 
 ## ✨ Features
 
-### Core (per assessment brief)
-- **Authentication** — JWT-based signup/login with role gating (Patient / Doctor / Admin)
-- **Doctor management** — search, filter by specialty, experience, fee, rating
-- **Appointment booking** — real-time slot generation from doctor availability, conflict detection
-- **Appointment management** — patients view/cancel, doctors mark completed/cancelled with clinical notes
-- **Core validations** — no past bookings, no double-booking, must be within doctor's availability, patients can't edit clinical notes
-- **Testing** — 26 pytest tests covering auth, doctors, appointments, RBAC and validation edge cases
+### 👤 Patient
+- 🔍 **Search & filter** doctors by specialty, experience, consultation fee, rating
+- 📅 **Smart booking** — real-time slot picker with conflict detection
+- 📹 **Video or in-person** consultation types
+- 💊 **View prescriptions** issued after completed appointments
+- ⭐ **Rate & review** doctors after visits
+- 🔔 **Live notifications** — booking confirmations, status updates
+- 📋 **Appointment history** — filter by status (upcoming / completed / cancelled)
 
-### Advanced additions
-- **Real-time notifications** — in-app notification bell that polls every 30s, with badge counts and mark-as-read
-- **Reviews & ratings** — patients rate completed appointments; average rating auto-updates on doctor profile
-- **Digital prescriptions** — doctors issue medication + follow-up notes after each visit
-- **Video consultations** — mock meeting-link generation for online appointments
-- **Doctor availability editor** — per-day working-hour blocks with variable slot durations
-- **Admin analytics** — recharts-powered dashboards with 14-day booking trend, revenue, status breakdown
-- **User profile management** — editable personal info, blood group, address
-- **Dark mode** — system-aware theme toggle stored in localStorage
-- **Modern UI** — Tailwind CSS with gradients, glassmorphism, animations, fully responsive
-- **Search & filter** — server-side doctor search with sort (rating/experience/fee/name)
+### 🩺 Doctor
+- 📊 **Dashboard** — today's schedule, earnings, patient rating
+- ✅ **Mark complete** with diagnosis + clinical notes
+- 💊 **Issue prescriptions** — medications, instructions, follow-up date
+- 🗓️ **Manage schedule** — add/remove weekly availability slots
+- ✏️ **Edit profile** — specialty, fee, bio, languages
+
+### 🛡️ Admin
+- 📈 **Analytics dashboard** — 14-day booking trend, revenue, status breakdown
+- 👨‍⚕️ **Onboard doctors** — create doctor accounts via modal form
+- 👥 **User management** — search/filter all users by role
+- 💰 **Revenue tracking** — total earnings from completed appointments
+
+### ⚙️ Advanced Technical Features
+- 🔐 **JWT authentication** with role-based access control (Patient / Doctor / Admin)
+- 🌙 **Dark mode** — system-aware, persisted in localStorage
+- 🔔 **Notification bell** — unread badge, mark-read, 30s polling
+- 🧪 **26 pytest tests** — auth, doctors, appointments, RBAC, validations
+- 📱 **Fully responsive** — mobile hamburger menu, adaptive grids
+- 🎨 **Modern UI** — Tailwind CSS, gradients, glassmorphism, animations
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Layer | Technology |
-|---|---|
-| **Frontend** | React 18 + Vite, Tailwind CSS, react-router-dom, axios, recharts, lucide-react, react-hot-toast |
-| **Backend** | FastAPI, SQLAlchemy 2.0, Pydantic v2, python-jose (JWT), passlib (bcrypt) |
-| **Database** | SQLite (zero-config, single file) — swap to PostgreSQL via `DATABASE_URL` env var |
-| **Testing** | pytest + httpx |
+<div align="center">
+
+| Layer | Technology | Purpose |
+|:---:|:---:|:---|
+| **Frontend** | React 18 + Vite | SPA with fast HMR |
+| **Styling** | Tailwind CSS 3 | Utility-first, dark mode |
+| **Charts** | Recharts | Admin analytics |
+| **Icons** | Lucide React | Consistent icon set |
+| **Toast** | React Hot Toast | Notifications |
+| **Backend** | FastAPI | REST API with auto docs |
+| **ORM** | SQLAlchemy 2.0 | Database models |
+| **Auth** | python-jose + passlib | JWT + bcrypt |
+| **Database** | SQLite | Zero-config, swap to Postgres |
+| **Testing** | pytest + httpx | 26 integration tests |
+| **Deploy FE** | Vercel | Auto CI/CD from GitHub |
+| **Deploy BE** | Render | FastAPI hosting |
+
+</div>
 
 ---
 
 ## 📁 Project Structure
 
 ```
-hospital/
+Hospital-App/
 ├── backend/
 │   ├── app/
-│   │   ├── main.py                # FastAPI app + CORS + routers
-│   │   ├── config.py              # Settings
-│   │   ├── database.py            # SQLAlchemy setup
+│   │   ├── main.py                 # FastAPI app + CORS + routers
+│   │   ├── config.py               # Settings (SECRET_KEY, DB URL)
+│   │   ├── database.py             # SQLAlchemy engine + session
 │   │   ├── core/
-│   │   │   ├── security.py        # JWT + bcrypt helpers
-│   │   │   └── dependencies.py    # Auth + role guards
-│   │   ├── models/                # SQLAlchemy models
-│   │   │   ├── user.py            # User + UserRole enum
-│   │   │   ├── doctor.py          # Doctor + DoctorAvailability
-│   │   │   ├── appointment.py     # Appointment + statuses
-│   │   │   ├── review.py
-│   │   │   ├── prescription.py
-│   │   │   └── notification.py
-│   │   ├── schemas/               # Pydantic DTOs
+│   │   │   ├── security.py         # JWT create/decode + bcrypt
+│   │   │   └── dependencies.py     # Auth guards + role guards
+│   │   ├── models/                 # SQLAlchemy ORM models
+│   │   │   ├── user.py             # User + UserRole enum
+│   │   │   ├── doctor.py           # Doctor + DoctorAvailability
+│   │   │   ├── appointment.py      # Appointment + statuses
+│   │   │   ├── review.py           # Doctor ratings
+│   │   │   ├── prescription.py     # Digital prescriptions
+│   │   │   └── notification.py     # In-app notifications
+│   │   ├── schemas/                # Pydantic v2 DTOs
 │   │   ├── routers/
-│   │   │   ├── auth.py            # /signup /login /me
-│   │   │   ├── doctors.py         # CRUD + slots + availability
-│   │   │   ├── appointments.py    # Book / list / update / cancel / prescriptions
-│   │   │   ├── reviews.py         # Ratings
-│   │   │   ├── notifications.py   # Bell + mark-read
-│   │   │   └── admin.py           # Stats + user list + trend
+│   │   │   ├── auth.py             # signup / login / me
+│   │   │   ├── doctors.py          # CRUD + slots + availability
+│   │   │   ├── appointments.py     # Book / list / update / cancel
+│   │   │   ├── reviews.py          # Ratings
+│   │   │   ├── notifications.py    # Bell + mark-read
+│   │   │   └── admin.py            # Stats + users + trend
 │   │   └── services/
-│   │       ├── slot_service.py    # Slot generation + availability check
+│   │       ├── slot_service.py     # Slot generation + availability check
 │   │       └── notification_service.py
-│   ├── tests/                     # 26 pytest tests
-│   ├── seed.py                    # Populate demo data
+│   ├── tests/                      # 26 pytest tests
+│   │   ├── conftest.py
+│   │   ├── test_auth.py
+│   │   ├── test_doctors.py
+│   │   └── test_appointments.py
+│   ├── seed.py                     # Demo data (8 doctors + accounts)
+│   ├── render.yaml                 # Render deployment config
 │   └── requirements.txt
 │
 └── frontend/
     ├── src/
-    │   ├── App.jsx                # Routes
-    │   ├── main.jsx               # Providers (auth, theme, toaster)
-    │   ├── contexts/              # AuthContext, ThemeContext
-    │   ├── services/api.js        # Axios wrappers
-    │   ├── components/            # Navbar, DoctorCard, AppointmentCard, ...
-    │   ├── pages/
-    │   │   ├── Landing.jsx        # Marketing page
-    │   │   ├── Login.jsx, Signup.jsx, Profile.jsx
-    │   │   ├── DoctorList.jsx     # Search + filter
-    │   │   ├── DoctorDetail.jsx   # Reviews + availability
-    │   │   ├── BookAppointment.jsx
-    │   │   ├── AppointmentDetail.jsx
-    │   │   ├── PatientDashboard.jsx, PatientAppointments.jsx
-    │   │   ├── DoctorDashboard.jsx, DoctorAppointments.jsx, DoctorSchedule.jsx
-    │   │   └── AdminDashboard.jsx, AdminUsers.jsx, AdminDoctors.jsx
-    │   └── utils/format.js
+    │   ├── App.jsx                 # Routes
+    │   ├── contexts/               # AuthContext + ThemeContext
+    │   ├── services/api.js         # Axios + interceptors
+    │   ├── components/             # Navbar, Cards, Bells, Guards
+    │   └── pages/
+    │       ├── Landing.jsx
+    │       ├── Login.jsx / Signup.jsx / Profile.jsx
+    │       ├── DoctorList.jsx / DoctorDetail.jsx
+    │       ├── BookAppointment.jsx / AppointmentDetail.jsx
+    │       ├── PatientDashboard.jsx / PatientAppointments.jsx
+    │       ├── DoctorDashboard.jsx / DoctorAppointments.jsx / DoctorSchedule.jsx
+    │       └── AdminDashboard.jsx / AdminUsers.jsx / AdminDoctors.jsx
+    ├── vercel.json                 # Vercel deployment config
     ├── tailwind.config.js
-    ├── vite.config.js             # /api proxy to :8000
-    └── package.json
+    └── vite.config.js
 ```
 
 ---
 
-## 🚀 Quickstart
+## 🚀 Local Setup
 
-### 1. Backend
+### Prerequisites
+
+| Tool | Version | Download |
+|---|---|---|
+| Python | 3.10 – 3.12 | https://python.org |
+| Node.js | 18+ | https://nodejs.org |
+| npm | 9+ | Comes with Node |
+
+### 1. Clone the repo
+
+```bash
+git clone https://github.com/POONTAMILZHAN/Hospital-App.git
+cd Hospital-App
+```
+
+### 2. Backend
 
 ```bash
 cd backend
+
+# Install dependencies (pin bcrypt for compatibility)
 pip install -r requirements.txt
-python seed.py              # populate demo doctors + accounts
+
+# Seed demo database
+python seed.py
+
+# Start API server
 uvicorn app.main:app --reload
+# → http://localhost:8000
+# → Swagger docs at http://localhost:8000/docs
 ```
 
-Backend runs on http://127.0.0.1:8000
-API docs (Swagger) at http://127.0.0.1:8000/docs
-
-### 2. Frontend
+### 3. Frontend
 
 ```bash
 cd frontend
+
+# Install dependencies
 npm install
+
+# Start dev server
 npm run dev
+# → http://localhost:5173
 ```
 
-Frontend runs on http://localhost:5173 (auto-proxied to backend `/api`)
+> **Note:** The frontend proxies `/api` to `http://localhost:8000` automatically via Vite config.
 
-### 3. Run tests
+---
+
+## 🔑 Demo Credentials
+
+| Role | Email | Password | Access |
+|:---:|:---|:---:|:---|
+| 🛡️ **Admin** | admin@medicare.com | admin123 | Full analytics, user & doctor management |
+| 🧑‍⚕️ **Patient** | patient@demo.com | patient123 | Book, view, cancel appointments |
+| 👨‍⚕️ **Doctor** | sarah.chen@medicare.com | doctor123 | Manage schedule, complete appointments |
+
+All 8 seeded doctors use password `doctor123`:
+
+| Doctor | Specialty | Fee |
+|---|---|---|
+| Dr. Sarah Chen | Cardiology | $150 |
+| Dr. Michael Rivera | Dermatology | $120 |
+| Dr. Priya Sharma | Pediatrics | $100 |
+| Dr. James O'Connell | Orthopedics | $180 |
+| Dr. Aisha Hassan | Neurology | $200 |
+| Dr. Thomas Becker | General Physician | $80 |
+| Dr. Elena Rossi | Psychiatry | $140 |
+| Dr. David Wong | ENT | $110 |
+
+---
+
+## 🎯 Demo Flow
+
+### Patient Flow
+```
+Sign up / Login → Patient Dashboard → Find Doctors
+→ Filter by specialty / fee / rating → Doctor Profile
+→ Book Appointment → Pick date + slot + type (video/in-person)
+→ Confirmation + notification → View in My Appointments
+→ After completion → Leave review + view prescription
+```
+
+### Doctor Flow
+```
+Login → Doctor Dashboard (today's schedule + earnings)
+→ Appointments tab → Mark Completed → Add diagnosis + notes
+→ Issue Digital Prescription → Manage Schedule (add/remove slots)
+```
+
+### Admin Flow
+```
+Login → Analytics Dashboard (charts: trend, revenue, status)
+→ Users tab (search all users by role)
+→ Doctors tab → Onboard New Doctor (modal form)
+```
+
+---
+
+## 🧪 Testing
 
 ```bash
 cd backend
 pytest -v
 ```
 
-**Expected: 26 passed** (auth, doctors, appointments — including RBAC and validation edge cases)
+```
+tests/test_auth.py          8 tests  ✅  signup, login, JWT, /me, profile update
+tests/test_doctors.py       8 tests  ✅  list, filter, RBAC, slots, past-date guard
+tests/test_appointments.py 10 tests  ✅  booking rules, double-book, role-based edits
+─────────────────────────────────────────────────────
+26 passed in ~24s
+```
 
 ---
 
-## 🔑 Demo Credentials
+## 🔒 Security
 
-The `seed.py` script creates the following accounts:
-
-| Role | Email | Password |
-|---|---|---|
-| **Admin** | admin@medicare.com | admin123 |
-| **Patient** | patient@demo.com | patient123 |
-| **Doctor** | sarah.chen@medicare.com | doctor123 |
-
-Additional doctors (all with password `doctor123`):
-- `michael.rivera@medicare.com` (Dermatology)
-- `priya.sharma@medicare.com` (Pediatrics)
-- `james.oconnell@medicare.com` (Orthopedics)
-- `aisha.hassan@medicare.com` (Neurology)
-- `thomas.becker@medicare.com` (General Physician)
-- `elena.rossi@medicare.com` (Psychiatry)
-- `david.wong@medicare.com` (ENT)
-
-Every seeded doctor has Mon-Fri 9-13 + 14-18 and Sat 10-14 availability.
-
----
-
-## 🎯 Demo Flow
-
-### Patient flow
-1. Signup or login as `patient@demo.com / patient123`
-2. Land on the **Patient Dashboard** — stats + upcoming appointments
-3. Click **Find Doctors** → filter by specialty, min. experience, max fee, sort by rating
-4. Open a doctor's profile → see availability grid + past reviews
-5. Click **Book Appointment** → pick date, choose available slot, select in-person or video, add reason/symptoms
-6. Confirm → notification bell lights up, appointment appears in "Upcoming"
-7. After a doctor marks it completed → patient can **leave a review** and view **prescription**
-
-### Doctor flow
-1. Login as `sarah.chen@medicare.com / doctor123`
-2. **Doctor Dashboard** — today's schedule + total revenue + rating
-3. **Appointments** tab → filter confirmed/completed/cancelled
-4. Click any appointment → **Mark Completed** with diagnosis + notes
-5. After completing → **Add Prescription** (medications, instructions, follow-up date)
-6. **Schedule** tab → edit profile (specialty, fee, bio) + add/remove weekly availability slots
-
-### Admin flow
-1. Login as `admin@medicare.com / admin123`
-2. **Admin Dashboard** — 14-day booking trend chart, revenue, doctor/patient counts, status breakdown
-3. **Users** tab → search all users by name/role
-4. **Doctors** tab → onboard a new doctor via modal form
-
----
-
-## 🔒 Security & Validations
-
-- Passwords hashed with **bcrypt**
-- Access tokens signed with **HS256 JWT** (7-day expiry, configurable)
-- Role-based dependency injection: `get_current_patient`, `get_current_doctor`, `get_current_admin`
+- Passwords hashed with **bcrypt** (cost factor 12)
+- JWT tokens signed with **HS256**, configurable expiry (default 7 days)
+- Role-based dependency injection — every route enforces its role
 - Server-side validations:
-  - Cannot book in the past
-  - Cannot book more than 90 days out
-  - Slot must fall inside a doctor's `DoctorAvailability` window
-  - Cannot double-book the same slot (checks CONFIRMED + PENDING)
-  - Patients can only cancel their own appointments — not edit clinical notes
-  - Doctors can only touch their own appointments
-  - Once COMPLETED/CANCELLED, status is immutable
-  - Reviews only allowed on COMPLETED appointments the patient owns; one per appointment
-  - Admin signup blocked via public endpoint
+  - ❌ Cannot book in the past
+  - ❌ Cannot double-book the same slot
+  - ❌ Cannot book outside doctor's availability hours
+  - ❌ Patients cannot edit clinical notes / diagnosis
+  - ❌ Completed/Cancelled appointments are immutable
+  - ❌ Admin accounts blocked from public signup
+  - ✅ One review per completed appointment per patient
 
 ---
 
-## 🧪 Test Coverage
+## 🌐 Deploy Your Own
 
-```
-tests/test_auth.py         — 8 tests   signup, login, JWT, /me, updates, role gating
-tests/test_doctors.py      — 8 tests   list, filter, RBAC, slots, past-date rejection
-tests/test_appointments.py — 10 tests  booking rules, double-booking, role-based edits
-────────────────────────────────────────
-26 passed
-```
+### Backend → Render (Free)
 
-Run with `pytest -v`.
+1. Go to **https://render.com** → New Web Service
+2. Connect your GitHub → select `POONTAMILZHAN/Hospital-App`
+3. Settings:
+   - **Root Directory:** `backend`
+   - **Build Command:** `pip install -r requirements.txt && python seed.py`
+   - **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+4. Add environment variable: `SECRET_KEY` = any random string
+5. Deploy → copy the URL (e.g. `https://medicare-api.onrender.com`)
 
----
+### Frontend → Vercel (Free)
 
-## 🎨 UI Highlights
-
-- **Brand-gradient** primary theme (`#1c72ef → #14b8a6`)
-- Glassmorphism nav with backdrop blur
-- Animated hero + floating gradient orbs on landing
-- Charts (line, pie, bar) via **recharts** on admin dashboard
-- Toast notifications via **react-hot-toast**
-- Notification bell with unread badge + polling
-- Dark mode via `class` strategy — respects OS preference on first load
-- Fully responsive — mobile hamburger menu, adaptive grids
-
----
-
-## 📚 API Overview
-
-All endpoints under `/api/v1`. See interactive docs at `/docs`.
-
-**Auth** — `POST /auth/signup`, `POST /auth/login`, `GET /auth/me`, `PATCH /auth/me`
-**Doctors** — `GET /doctors` (search+filter+sort), `GET /doctors/:id`, `GET /doctors/:id/slots?target_date=YYYY-MM-DD`, `GET /doctors/specialties`, `POST /doctors` (admin), `GET/PATCH /doctors/me`, `POST/DELETE /doctors/me/availability/:id`
-**Appointments** — `POST /appointments`, `GET /appointments`, `GET /appointments/:id`, `PATCH /appointments/:id`, `DELETE /appointments/:id`, `POST /appointments/:id/prescription`, `GET /appointments/:id/prescription`
-**Reviews** — `POST /reviews`, `GET /reviews/doctor/:id`
-**Notifications** — `GET /notifications`, `GET /notifications/unread-count`, `PATCH /notifications/:id/read`, `PATCH /notifications/read-all`
-**Admin** — `GET /admin/stats`, `GET /admin/users`, `GET /admin/appointments/trend?days=14`
+1. Go to **https://vercel.com** → New Project
+2. Import `POONTAMILZHAN/Hospital-App`
+3. Settings:
+   - **Root Directory:** `frontend`
+   - **Framework:** Vite
+4. Add environment variable:
+   - `VITE_API_URL` = your Render backend URL (e.g. `https://medicare-api.onrender.com`)
+5. Deploy → get your live URL
 
 ---
 
-## 🎬 What would I improve with more time
+## 📡 API Reference
 
-- **WebSocket-based real-time notifications** (currently 30s polling)
-- **Email + SMS reminders** via Celery/Redis background workers
-- **File uploads** for medical records, lab reports, doctor profile photos (currently only URL field)
-- **Payment gateway** integration (Stripe test-mode) for consultation fees
-- **Recurring appointment support** (e.g. weekly therapy sessions)
-- **Doctor calendar sync** (iCal / Google Calendar export)
-- **Search-as-you-type** with server-side full-text index (Postgres tsvector)
-- **Full audit log** table for compliance (HIPAA-adjacent)
-- **Frontend unit tests** with Vitest + React Testing Library
-- **Docker + docker-compose** for one-command spin-up
-- **Rate limiting** on auth endpoints
-- **Refresh tokens** in HTTP-only cookies (currently single access token in localStorage)
+> Full interactive docs: **https://medicare-api.onrender.com/docs**
 
----
-
-## 📝 Assumptions Made
-
-- **Admin creation** — restricted to be seeded only; not exposed via public signup.
-- **Slots** — generated dynamically from `DoctorAvailability` on request rather than stored (cheaper, always current).
-- **Video links** — generated as mock `https://meet.medicare.local/room/...` URLs; would integrate with Twilio/Daily in prod.
-- **Notifications** — polled every 30s from the client; WebSockets would be the next step.
-- **Cancellation** — no time-window restriction; would typically block within 2 hours of appointment in prod.
-- **Doctor onboarding** — currently admin-only via `POST /doctors`. Doctors cannot self-register (verified specialists only).
-- **Timezones** — all times stored/served in UTC; frontend renders in browser locale.
+| Method | Endpoint | Auth | Description |
+|---|---|:---:|---|
+| POST | `/api/v1/auth/signup` | ❌ | Register as patient |
+| POST | `/api/v1/auth/login` | ❌ | Login, get JWT token |
+| GET | `/api/v1/auth/me` | ✅ | Get current user |
+| GET | `/api/v1/doctors` | ✅ | List + search + filter doctors |
+| GET | `/api/v1/doctors/:id/slots?target_date=` | ✅ | Get available time slots |
+| GET | `/api/v1/doctors/specialties` | ✅ | All specialties |
+| POST | `/api/v1/appointments` | Patient | Book appointment |
+| GET | `/api/v1/appointments` | ✅ | List own appointments |
+| PATCH | `/api/v1/appointments/:id` | ✅ | Update status / notes |
+| DELETE | `/api/v1/appointments/:id` | Patient | Cancel appointment |
+| POST | `/api/v1/appointments/:id/prescription` | Doctor | Issue prescription |
+| POST | `/api/v1/reviews` | Patient | Rate completed appointment |
+| GET | `/api/v1/notifications` | ✅ | Get notifications |
+| GET | `/api/v1/admin/stats` | ✅ | Role-scoped dashboard stats |
+| GET | `/api/v1/admin/appointments/trend` | Admin | 14-day booking trend |
 
 ---
 
-## 📄 License
+## 🔮 Future Enhancements
 
-Built for the NFT Technical Assessment — Doctor Appointment Booking App.
+- [ ] **WebSocket notifications** — replace 30s polling with real-time push
+- [ ] **Email / SMS reminders** — Celery + Redis background workers
+- [ ] **Payment gateway** — Stripe integration for consultation fees
+- [ ] **File uploads** — lab reports, medical records (AWS S3)
+- [ ] **Doctor calendar sync** — iCal / Google Calendar export
+- [ ] **Recurring appointments** — weekly therapy sessions
+- [ ] **Docker + docker-compose** — one-command spin-up
+- [ ] **Refresh tokens** — HTTP-only cookies, silent re-auth
+
+---
+
+## 🙏 Acknowledgements
+
+Built as part of the **NFT Technical Assessment — Hospital Doctor Appointment Booking Web App**
+
+**Stack:** React · FastAPI · Tailwind CSS · SQLAlchemy · JWT · Recharts · Lucide
+
+---
+
+<div align="center">
+
+Made with ❤️ by [POONTAMILZHAN](https://github.com/POONTAMILZHAN)
+
+⭐ **Star this repo if you found it useful!** ⭐
+
+</div>
