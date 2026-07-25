@@ -357,9 +357,8 @@ tests/test_appointments.py 10 tests  ✅  booking rules, double-book, role-based
 
 ---
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
-Built as part of the **NFT Technical Assessment — Hospital Doctor Appointment Booking Web App**
 
 **Stack:** React · FastAPI · Tailwind CSS · SQLAlchemy · JWT · Recharts · Lucide
 
